@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 const ITINERARY = [
   {
@@ -9,9 +9,9 @@ const ITINERARY = [
     summary: 'Land at ZNZ, get connected, exchange cash, and settle into Olacoco by Olamanga.',
     checklist: [
       'Buy Zantel or Vodacom SIM at Terminal 3 Arrivals (bring passport; ~$10 for 5–10GB)',
-      'Exchange crisp 2009+ USD bills to Tanzanian Shillings (TZS) at Al-bashash Bureau (24h)',
+      'Exchange 2009+ USD bills to Tanzanian Shillings (TZS) at Al-bashash Bureau (24h)',
       'Take pre-booked transfer or negotiated taxi (~$35–$50 USD, ~55 mins) to Jambiani',
-      'Check in at Olacoco by Olamanga (2:00 PM) & enjoy sunset dinner on the beach',
+      'Check in at Olacoco by Olamanga (2:00 PM) & enjoy dinner on the beach',
     ],
     links: [
       { label: 'Map: ZNZ Airport', url: 'https://google.com' },
@@ -60,7 +60,7 @@ const ITINERARY = [
     checklist: [
       'Morning high-tide swim right in front of Olacoco by Olamanga',
       'Afternoon visit to The Cave Jambiani (~$10 USD cash entry, floats & fresh juice bar)',
-      'Christmas grilled seafood & spiced rice feast along Jambiani Beach',
+      'Christmas seafood & spiced rice feast along Jambiani Beach',
     ],
     links: [
       { label: 'Official Site: The Cave', url: 'http://thecavezanzibar.com' },
@@ -86,17 +86,17 @@ const ITINERARY = [
   {
     day: 'Day 6',
     date: 'Dec 27',
-    title: 'Paje Kitesurfing & Spicy Caribbean-Swahili Lunch',
-    badge: 'Beach & Vibes',
-    summary: 'Short hop north to Paje for kitesurfing watching, beach clubs, and bold jerk flavors.',
+    title: 'Paje Kitesurfing & Spicy Jerk Lunch',
+    badge: 'Beach & Sports',
+    summary: 'Short hop north to Paje for kitesurfing watching, cafes, and bold Caribbean-Swahili flavors.',
     checklist: [
       '10-min taxi or tuk-tuk north to Paje Beach',
       'Book an intro kitesurfing lesson or watch hundreds of kites fill the lagoon',
-      'Lunch at JAMZIBAR™ in Paje for spicy jerk wings, curried goat, rice & plantain',
+      'Lunch at JAMZIBAR™ in Paje for spicy jerk wings, curried goat, rice & fried plantain',
     ],
     links: [
       { label: 'Map: Paje Beach', url: 'https://google.com' },
-      { label: 'Menu: JAMZIBAR Paje', url: 'http://jamzibar.com' },
+      { label: 'Menu: JAMZIBAR Paje', url: 'http://jamzibar.com/' },
     ],
   },
   {
@@ -153,7 +153,7 @@ const ITINERARY = [
     date: 'Dec 31',
     title: 'Naija Lunch by The Rock & New Year’s Eve',
     badge: 'NYE Finale',
-    summary: 'Eat Nigerian food overlooking The Rock Restaurant in Pingwe, then celebrate NYE in Jambiani.',
+    summary: 'Enjoy Nigerian food overlooking The Rock Restaurant in Pingwe, then celebrate NYE in Jambiani.',
     checklist: [
       '20-min drive north to Pingwe for Nigerian classics & ocean views at Naija Flavors by Chef Ofonime',
       'Photo stop at iconic The Rock Restaurant & sunset drinks at Kae Funk',
@@ -184,29 +184,26 @@ const ITINERARY = [
 const RESTAURANTS = [
   {
     area: 'Pingwe (20 min north)',
-    category: 'Naija & Bold Flavors',
     naijaPick: true,
     name: 'Naija Flavors by Chef Ofonime',
     cuisine: 'Authentic Nigerian & Seafood',
     price: '30k–65k TZS',
     payment: 'Cash & Card',
-    highlight: 'Run by Nigerian Chef Ofonime right across from The Rock Restaurant. Craving proper Nigerian dishes with a 180° turquoise ocean view? This is your #1 spot.',
+    highlight: 'Cooked by Nigerian Chef Ofonime right across from The Rock Restaurant—proper Nigerian dishes with a 180° turquoise ocean view.',
     mapUrl: 'https://google.com',
   },
   {
-    area: 'Paje (10 min north)',
-    category: 'Naija & Bold Flavors',
+    area: 'Paje (15 min north)',
     naijaPick: true,
     name: 'JAMZIBAR™',
     cuisine: 'Spicy Jamaican-Swahili Fusion',
     price: '20k–50k TZS',
     payment: 'Card & Cash',
-    highlight: 'Closest flavor profile to Nigerian heat & seasoning: spicy jerk wings, curried goat, fried plantain, rice & beans, and stewed/fried whole fish.',
+    highlight: 'Bold heat & seasoning similar to Nigerian flavors: spicy jerk wings, curried goat, fried plantain, rice & beans, and stewed or fried whole fish.',
     mapUrl: 'https://google.com',
   },
   {
     area: 'Jambiani',
-    category: 'Naija & Bold Flavors',
     naijaPick: true,
     name: "Jiwe's Swahili Kitchen",
     cuisine: 'Hearty Swahili & Fried Fish',
@@ -217,57 +214,82 @@ const RESTAURANTS = [
   },
   {
     area: 'Jambiani',
-    category: 'Naija & Bold Flavors',
     naijaPick: true,
     name: 'Chez Hassan',
     cuisine: 'Pepper Steak & Spiced Grill',
     price: '20k–30k TZS',
     payment: 'Cash Only',
-    highlight: '4 mins from Olacoco in South Jambiani. Famous for beef fillet pepper steak, grilled octopus/fish, and aromatic pilau rice—plus fast service.',
+    highlight: 'Right in Jambiani; known for beef fillet pepper steak, charcoal-grilled fish, and aromatic spiced pilau rice.',
     mapUrl: 'https://google.com',
   },
   {
     area: 'Jambiani',
-    category: 'Naija & Bold Flavors',
     naijaPick: true,
     name: 'Zawadi Jambiani Restaurant',
     cuisine: 'Charcoal Skewers (Suya-style) & Fish',
     price: '10k–20k TZS',
     payment: 'Cash Only',
-    highlight: '3-minute walk in Jambiani village. Order the charcoal-grilled Seafood Mishkaki (skewers) and spicy peanut-crusted fish.',
+    highlight: 'Walking distance in Jambiani village; try the charcoal-grilled Seafood Mishkaki (skewers), grilled whole fish, and spiced octopus pilau.',
+    mapUrl: 'https://google.com',
+  },
+  {
+    area: 'Paje (12 min north)',
+    naijaPick: true,
+    name: "Africana's BBQ",
+    cuisine: 'African BBQ & Spiced Soup',
+    price: '20k–30k TZS',
+    payment: 'Cash Only',
+    highlight: 'Lively local BBQ spot famous for grilled goat (nyama choma), spiced fish soup, and rich Zanzibari pilau & biryani.',
     mapUrl: 'https://google.com',
   },
   {
     area: 'Jambiani',
-    category: 'Jambiani Beachfront',
+    naijaPick: false,
+    name: 'Pishi Restaurant',
+    cuisine: 'Fresh Local Seafood & Grill',
+    price: '20k–30k TZS',
+    payment: 'Cash Only',
+    highlight: 'Generous portions of grilled prawns, coconut-crusted fish, and fish in peanut sauce.',
+    mapUrl: 'https://google.com',
+  },
+  {
+    area: 'Jambiani',
+    naijaPick: false,
+    name: 'Fadhil Restaurant',
+    cuisine: 'Local Fisherman Seafood',
+    price: '20k–30k TZS',
+    payment: 'Cash Only',
+    highlight: 'Open 24 hours right behind the beachfront; famous for peanut-crusted fish & grilled lobster.',
+    mapUrl: 'https://google.com',
+  },
+  {
+    area: 'Jambiani',
     naijaPick: false,
     name: 'Sharazad The View',
-    cuisine: 'Elevated Oceanfront Dining',
+    cuisine: 'Zanzibari-Mediterranean Fusion',
     price: '40k–65k TZS',
     payment: 'Card & Cash',
-    highlight: 'Stunning high-tide ocean views, crab linguine, and grilled seafood platters. (Note: 12+ age policy for pool/daybeds).',
+    highlight: 'Elevated ocean views, crab linguine, and seafood platters. Best at high tide (note: 12+ age policy for pool/daybeds).',
     mapUrl: 'https://google.com',
   },
   {
     area: 'Jambiani',
-    category: 'Jambiani Beachfront',
     naijaPick: false,
     name: 'Pompetti Restaurant',
     cuisine: 'Italian & Wood-Fired Pizza',
     price: '20k–50k TZS',
     payment: 'Card & Cash',
-    highlight: 'Great fallback when anyone in the family wants wood-fired pizza, pasta, or to watch live football.',
+    highlight: 'Great when the kids want familiar pizza, pasta, or coffee; also screens live sports.',
     mapUrl: 'https://google.com',
   },
   {
     area: 'Paje (10 min north)',
-    category: 'Paje Favorites',
     naijaPick: false,
     name: 'ZanziBarista',
     cuisine: 'Specialty Coffee & Seafood',
     price: '25k–55k TZS',
     payment: 'Cash preferred (5% card fee)',
-    highlight: 'Two-level ocean deck, best espresso in Paje, octopus risotto, and resident giant tortoises for kids to see.',
+    highlight: 'Best espresso in Paje, two-level ocean deck, octopus risotto, and resident giant tortoises for kids to spot.',
     mapUrl: 'https://google.com',
   },
 ];
@@ -282,15 +304,16 @@ const PACKING_ESSENTIALS = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('itinerary');
+  const [activeTab, setActiveTab] = useState('itinerary'); // 'itinerary' | 'food' | 'tides'
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [usdAmount, setUsdAmount] = useState('50');
   const [showInfo, setShowInfo] = useState(false);
-  const [foodFilter, setFoodFilter] = useState('All');
+  const [areaFilter, setAreaFilter] = useState('All');
 
+  // Persistent interactive checkboxes stored in localStorage
   const [checkedItems, setCheckedItems] = useState(() => {
     try {
-      const saved = localStorage.getItem('zanzibar_family_checks_v2');
+      const saved = localStorage.getItem('zanzibar_family_checks_v1');
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
@@ -299,98 +322,70 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('zanzibar_family_checks_v2', JSON.stringify(checkedItems));
-    } catch {}
+      localStorage.setItem('zanzibar_family_checks_v1', JSON.stringify(checkedItems));
+    } catch {
+      // Ignore storage errors in private browsing
+    }
   }, [checkedItems]);
 
   const toggleCheck = (key) => {
     setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
+  const resetAllChecks = () => {
+    setCheckedItems({});
+  };
+
   const current = ITINERARY[selectedIndex];
   const approxTzs = Math.round((parseFloat(usdAmount) || 0) * 2600).toLocaleString();
 
-  // Overall trip progress
-  const totalTasks = ITINERARY.reduce((sum, d) => sum + d.checklist.length, 0);
-  const totalDone = ITINERARY.reduce(
-    (sum, d, dIdx) =>
-      sum + d.checklist.filter((_, cIdx) => checkedItems[`day-${dIdx}-${cIdx}`]).length,
-    0
-  );
-  const progressPercent = Math.round((totalDone / totalTasks) * 100);
-
+  // Calculate progress for current day
   const dayTotal = current.checklist.length;
-  const dayCompleted = current.checklist.filter(
-    (_, idx) => checkedItems[`day-${selectedIndex}-${idx}`]
-  ).length;
+  const dayCompleted = current.checklist.filter((_, idx) => checkedItems[`day-${selectedIndex}-${idx}`]).length;
 
   const filteredRestaurants = RESTAURANTS.filter((r) => {
-    if (foodFilter === 'All') return true;
-    if (foodFilter === 'Naija & Spicy') return r.naijaPick;
-    return r.area.toLowerCase().includes(foodFilter.toLowerCase());
+    if (areaFilter === 'All') return true;
+    if (areaFilter === 'Naija & Spicy') return r.naijaPick;
+    return r.area.toLowerCase().includes(areaFilter.toLowerCase());
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FAF6F0] via-[#F5EFE6] to-[#EDE5D8] text-stone-800 pb-16 font-sans selection:bg-teal-200">
-      {/* Resort Hero Header */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-teal-950 via-teal-900 to-cyan-900 text-white px-4 pt-7 pb-6 shadow-xl">
-        <div className="max-w-3xl mx-auto relative z-10">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="min-h-screen bg-stone-50 text-slate-800 pb-14 font-sans">
+      {/* Header */}
+      <header className="bg-teal-800 text-white px-4 pt-6 pb-4 shadow-md">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full text-xs font-semibold text-amber-200 tracking-wide">
-                <span>DEC 22 – JAN 1</span>
-                <span>•</span>
-                <span>ZANZIBAR FAMILY GUIDE</span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2.5 bg-gradient-to-r from-white via-teal-50 to-amber-100 bg-clip-text text-transparent">
-                Jambiani Island Escape
-              </h1>
-              <p className="text-sm text-teal-100/90 mt-1">
-                Home Base:{' '}
-                <span className="font-semibold text-white underline decoration-amber-400/80 underline-offset-4">
-                  Olacoco by Olamanga
-                </span>
+              <p className="text-teal-200 text-xs uppercase tracking-wider font-semibold">
+                Dec 22 – Jan 1 • Family Trip Guide
+              </p>
+              <h1 className="text-2xl sm:text-3xl font-bold mt-1">Zanzibar: Jambiani Basecamp</h1>
+              <p className="text-sm text-teal-100 mt-1">
+                Staying at <span className="font-semibold underline">Olacoco by Olamanga</span>
               </p>
             </div>
-
             <button
               onClick={() => setShowInfo(!showInfo)}
-              className="bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-stone-950 font-bold text-sm px-4 py-3 rounded-2xl shadow-lg shadow-amber-950/20 transition transform active:scale-95 self-start sm:self-auto"
+              className="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm px-4 py-2.5 rounded-xl shadow transition self-start sm:self-auto"
             >
-              {showInfo ? '✕ Close Essentials' : '✈ Airport, SIM & Cash'}
+              {showInfo ? 'Hide Essentials' : 'Airport, SIM & Cash'}
             </button>
           </div>
 
-          {/* Overall Trip Progress Bar */}
-          <div className="mt-5 bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
-            <div className="flex justify-between text-xs font-semibold text-teal-100 mb-1.5">
-              <span>Family Trip Progress</span>
-              <span>
-                {totalDone} of {totalTasks} tasks done ({progressPercent}%)
-              </span>
-            </div>
-            <div className="w-full bg-teal-950/70 h-2 rounded-full overflow-hidden">
-              <div
-                className="bg-gradient-to-r from-amber-300 to-emerald-400 h-full rounded-full transition-all duration-500"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Glassmorphic Navigation Tabs */}
-          <nav className="grid grid-cols-3 gap-2 mt-4 bg-teal-950/50 p-1.5 rounded-2xl border border-white/10">
+          {/* Primary Navigation Tabs */}
+          <nav className="flex gap-2 mt-5 border-t border-teal-700 pt-3">
             {[
-              { id: 'itinerary', label: 'Daily Plan' },
-              { id: 'food', label: 'Food & Naija' },
-              { id: 'tides', label: 'Tide Guide' },
+              { id: 'itinerary', label: 'Daily Plan & Tasks' },
+              { id: 'food', label: 'Restaurants & Food' },
+              { id: 'tides', label: 'Tide & Swim Guide' },
             ].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition ${
+                className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition ${
                   activeTab === tab.id
-                    ? 'bg-white text-teal-950 shadow-md'
-                    : 'text-teal-100 hover:bg-white/10'
+                    ? 'bg-white text-teal-900 shadow-sm'
+                    : 'bg-teal-900/50 text-teal-100 hover:bg-teal-700'
                 }`}
               >
                 {tab.label}
@@ -401,148 +396,145 @@ export default function App() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 mt-6 space-y-6">
-        {/* Collapsible Family Essentials Drawer */}
+        {/* Collapsible Family Essentials & Interactive Packing Checklist */}
         {showInfo && (
-          <section className="bg-white/90 backdrop-blur-md border border-amber-200/80 rounded-3xl p-5 sm:p-6 shadow-lg space-y-4">
+          <section className="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-extrabold text-stone-900">Airport, SIM & Currency Guide</h2>
+              <h2 className="text-lg font-bold text-amber-900">Quick Family Survival Guide</h2>
               <button
-                onClick={() => setCheckedItems({})}
-                className="text-xs font-semibold text-rose-600 hover:underline"
+                onClick={resetAllChecks}
+                className="text-xs text-amber-800 underline hover:text-amber-950"
               >
-                Reset checkmarks
+                Reset all checkmarks
               </button>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-3.5 text-sm">
-              <div className="bg-amber-50/70 p-4 rounded-2xl border border-amber-200/60">
-                <p className="font-bold text-stone-900">1. SIM Cards at ZNZ Airport</p>
-                <p className="text-stone-600 mt-1 leading-relaxed">
-                  Buy at Terminal 3 Arrivals. Choose <strong>Zantel</strong> or{' '}
+            <div className="grid sm:grid-cols-2 gap-4 text-sm">
+              <div className="bg-white p-3.5 rounded-xl border border-amber-100">
+                <p className="font-bold text-slate-900">1. SIM Cards at ZNZ Airport</p>
+                <p className="text-slate-600 mt-1">
+                  Visit SIM desks in Terminal 3 Arrivals. Choose <strong>Zantel</strong> or{' '}
                   <strong>Vodacom</strong> for best Jambiani signal. Passport required.
                 </p>
               </div>
-              <div className="bg-amber-50/70 p-4 rounded-2xl border border-amber-200/60">
-                <p className="font-bold text-stone-900">2. Cash & USD Rules</p>
-                <p className="text-stone-600 mt-1 leading-relaxed">
-                  <strong>No ATMs in Jambiani!</strong> Change crisp USD (<strong>2009 or newer</strong>)
+              <div className="bg-white p-3.5 rounded-xl border border-amber-100">
+                <p className="font-bold text-slate-900">2. Cash & USD Rules</p>
+                <p className="text-slate-600 mt-1">
+                  <strong>No ATMs in Jambiani!</strong> Change USD (bills must be <strong>2009 or newer</strong>)
                   to TZS at the airport or Stone Town.
                 </p>
               </div>
             </div>
 
-            {/* Interactive Pre-Flight Checklist */}
-            <div className="space-y-2">
-              <p className="font-bold text-xs uppercase tracking-wider text-stone-500">
-                Family Packing & Airport Checklist
-              </p>
-              <div className="grid sm:grid-cols-2 gap-2">
+            {/* Interactive Family Packing Checklist */}
+            <div className="bg-white p-4 rounded-xl border border-amber-100 space-y-2">
+              <p className="font-bold text-sm text-slate-900">Pre-Flight & Airport Checklist (Tap to check)</p>
+              <div className="space-y-2">
                 {PACKING_ESSENTIALS.map((item, idx) => {
                   const key = `pack-${idx}`;
                   const isChecked = !!checkedItems[key];
                   return (
                     <label
                       key={key}
-                      className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${
+                      className={`flex items-start gap-3 p-2.5 rounded-lg border cursor-pointer transition ${
                         isChecked
-                          ? 'bg-emerald-50 border-emerald-200 text-stone-400 line-through'
-                          : 'bg-stone-50 border-stone-200/80 text-stone-800 hover:border-teal-500'
+                          ? 'bg-emerald-50 border-emerald-200 text-slate-500 line-through'
+                          : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-teal-400'
                       }`}
                     >
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => toggleCheck(key)}
-                        className="mt-0.5 h-4 w-4 accent-teal-700 rounded cursor-pointer"
+                        className="mt-1 h-4 w-4 accent-teal-700 rounded cursor-pointer"
                       />
-                      <span className="text-xs sm:text-sm leading-snug">{item}</span>
+                      <span className="text-sm">{item}</span>
                     </label>
                   );
                 })}
               </div>
             </div>
 
-            {/* Currency Converter */}
-            <div className="bg-teal-950 text-white p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-sm">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-teal-200">Quick TZS Estimator:</span>
-                <div className="flex items-center bg-white/10 rounded-xl px-2.5 py-1 border border-white/15">
-                  <span className="text-amber-300 font-bold mr-1">$</span>
-                  <input
-                    type="number"
-                    value={usdAmount}
-                    onChange={(e) => setUsdAmount(e.target.value)}
-                    className="w-16 bg-transparent font-bold text-white focus:outline-none"
-                  />
-                </div>
+            {/* Quick Currency Helper */}
+            <div className="bg-white p-3.5 rounded-xl border border-amber-100 flex flex-wrap items-center gap-3 text-sm">
+              <span className="font-bold text-slate-800">Quick Estimator:</span>
+              <div className="flex items-center gap-1">
+                <span>$</span>
+                <input
+                  type="number"
+                  value={usdAmount}
+                  onChange={(e) => setUsdAmount(e.target.value)}
+                  className="w-20 border border-slate-300 rounded-lg px-2 py-1 font-semibold"
+                />
+                <span>USD</span>
               </div>
-              <div className="text-base font-extrabold text-amber-300">≈ {approxTzs} TZS</div>
+              <span className="text-slate-500">≈</span>
+              <span className="font-bold text-teal-700 text-base">{approxTzs} TZS</span>
             </div>
           </section>
         )}
 
-        {/* TAB 1: DAILY ITINERARY */}
+        {/* TAB 1: DAILY ITINERARY WITH INTERACTIVE CHECKBOXES */}
         {activeTab === 'itinerary' && (
           <>
-            {/* Horizontal Day Selector */}
+            {/* Horizontal Day Selector Pills */}
             <div>
-              <div className="flex gap-2.5 overflow-x-auto pb-2 no-scrollbar">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Tap a Day to View & Check Off Activities
+              </p>
+              <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
                 {ITINERARY.map((item, idx) => {
                   const active = idx === selectedIndex;
-                  const doneCount = item.checklist.filter(
-                    (_, cIdx) => checkedItems[`day-${idx}-${cIdx}`]
-                  ).length;
+                  const doneCount = item.checklist.filter((_, cIdx) => checkedItems[`day-${idx}-${cIdx}`]).length;
                   const allDone = doneCount === item.checklist.length;
                   return (
                     <button
                       key={item.day}
                       onClick={() => setSelectedIndex(idx)}
-                      className={`flex-shrink-0 px-4 py-3 rounded-2xl border text-left transition transform ${
+                      className={`shrink-0 px-4 py-2.5 rounded-xl border text-left transition ${
                         active
-                          ? 'bg-teal-900 text-white border-teal-900 shadow-md -translate-y-0.5'
+                          ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
                           : allDone
-                          ? 'bg-emerald-50/90 text-emerald-950 border-emerald-300'
-                          : 'bg-white/85 text-stone-700 border-stone-200/80 hover:border-teal-500'
+                          ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
+                          : 'bg-white text-slate-700 border-slate-200 hover:border-teal-400'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider opacity-80 font-bold">
+                      <div className="flex items-center justify-between gap-2 text-xs opacity-85 font-medium">
                         <span>{item.day}</span>
-                        {allDone && <span className="text-emerald-500">✓</span>}
+                        {allDone && <span>✓</span>}
                       </div>
-                      <div className="text-sm font-extrabold mt-0.5">{item.date}</div>
+                      <div className="text-sm font-bold">{item.date}</div>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Main Day Card */}
-            <article className="bg-white/95 backdrop-blur-sm rounded-3xl border border-stone-200/80 p-6 sm:p-8 shadow-sm space-y-6">
+            {/* Active Day Card */}
+            <article className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full">
+                  {current.day} • {current.date}
+                </span>
                 <div className="flex items-center gap-2">
-                  <span className="bg-teal-900 text-white text-xs font-bold px-3.5 py-1.5 rounded-full">
-                    {current.day} • {current.date}
-                  </span>
-                  <span className="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-full">
+                  <span className="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1 rounded-full">
                     {current.badge}
                   </span>
+                  <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
+                    {dayCompleted}/{dayTotal} Done
+                  </span>
                 </div>
-                <span className="bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3 py-1.5 rounded-full">
-                  {dayCompleted}/{dayTotal} Done
-                </span>
               </div>
 
               <div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
-                  {current.title}
-                </h2>
-                <p className="text-stone-600 mt-1.5 text-base leading-relaxed">{current.summary}</p>
+                <h2 className="text-2xl font-bold text-slate-900">{current.title}</h2>
+                <p className="text-slate-600 mt-1 text-base">{current.summary}</p>
               </div>
 
-              {/* Interactive Checklist */}
-              <div className="space-y-3">
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-stone-400">
-                  Tap to Check Off Tasks
+              {/* Interactive Step-by-Step Checkboxes */}
+              <div className="space-y-2.5">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">
+                  Interactive Family Checklist
                 </h3>
                 <div className="space-y-2.5">
                   {current.checklist.map((point, i) => {
@@ -551,20 +543,20 @@ export default function App() {
                     return (
                       <label
                         key={checkKey}
-                        className={`flex items-start gap-3.5 p-4 rounded-2xl border cursor-pointer transition select-none ${
+                        className={`flex items-start gap-3.5 p-3.5 rounded-xl border cursor-pointer transition select-none ${
                           isChecked
-                            ? 'bg-emerald-50/70 border-emerald-200/80 text-stone-400'
-                            : 'bg-[#FAF8F5] border-stone-200/80 text-stone-800 hover:border-teal-500 hover:bg-white'
+                            ? 'bg-emerald-50/80 border-emerald-200 text-slate-500'
+                            : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-teal-400'
                         }`}
                       >
                         <input
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleCheck(checkKey)}
-                          className="mt-1 h-5 w-5 accent-teal-800 rounded-md cursor-pointer flex-shrink-0"
+                          className="mt-1 h-5 w-5 accent-teal-700 rounded cursor-pointer shrink-0"
                         />
                         <span
-                          className={`text-sm sm:text-base leading-relaxed ${
+                          className={`text-sm sm:text-base leading-snug ${
                             isChecked ? 'line-through' : ''
                           }`}
                         >
@@ -576,10 +568,10 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="pt-4 border-t border-stone-100">
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-stone-400 mb-3">
-                  Directions & Bookings
+              {/* One-Tap Maps & Tour Links */}
+              <div className="pt-2 border-t border-slate-100">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">
+                  Directions & Booking Links
                 </h3>
                 <div className="flex flex-wrap gap-2.5">
                   {current.links.map((link, i) => (
@@ -588,7 +580,7 @@ export default function App() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-teal-50 hover:bg-teal-900 hover:text-white text-teal-950 border border-teal-200 font-bold text-sm px-4 py-2.5 rounded-xl transition"
+                      className="inline-flex items-center gap-1.5 bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition"
                     >
                       <span>{link.label}</span>
                       <span aria-hidden="true">↗</span>
@@ -598,19 +590,19 @@ export default function App() {
               </div>
             </article>
 
-            {/* Bottom Navigation */}
-            <div className="flex justify-between gap-3">
+            {/* Bottom Prev / Next Navigation */}
+            <div className="flex justify-between gap-4">
               <button
                 disabled={selectedIndex === 0}
                 onClick={() => setSelectedIndex((i) => Math.max(0, i - 1))}
-                className="flex-1 bg-white border border-stone-200 disabled:opacity-40 py-3.5 rounded-2xl font-bold text-sm text-stone-700 shadow-sm hover:bg-stone-50 transition"
+                className="flex-1 bg-white border border-slate-200 disabled:opacity-40 py-3 rounded-xl font-bold text-sm text-slate-700 shadow-sm"
               >
                 ← Previous Day
               </button>
               <button
                 disabled={selectedIndex === ITINERARY.length - 1}
                 onClick={() => setSelectedIndex((i) => Math.min(ITINERARY.length - 1, i + 1))}
-                className="flex-1 bg-teal-900 hover:bg-teal-800 disabled:opacity-40 py-3.5 rounded-2xl font-bold text-sm text-white shadow-sm transition"
+                className="flex-1 bg-teal-700 disabled:opacity-40 py-3 rounded-xl font-bold text-sm text-white shadow-sm"
               >
                 Next Day →
               </button>
@@ -618,37 +610,30 @@ export default function App() {
           </>
         )}
 
-        {/* TAB 2: FOOD & NIGERIAN TASTE GUIDE */}
+        {/* TAB 2: DEDICATED RESTAURANT & FOOD GUIDE */}
         {activeTab === 'food' && (
           <section className="space-y-5">
-            <div className="bg-white/95 rounded-3xl border border-stone-200/80 p-6 shadow-sm space-y-4">
-              <div>
-                <span className="bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3 py-1 rounded-full">
-                  Curated for Nigerian & Bold Palates
-                </span>
-                <h2 className="text-2xl font-extrabold text-stone-900 mt-2">
-                  Where to Eat Around Jambiani
-                </h2>
-                <p className="text-sm text-stone-600 mt-1 leading-relaxed">
-                  Includes an authentic <strong>Nigerian restaurant in nearby Pingwe</strong>, spicy
-                  Caribbean-Swahili spots with plantain & curried goat, and Jambiani’s best spots for
-                  pepper steak, whole fried fish, and suya-style skewers.
-                </p>
-              </div>
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h2 className="text-xl font-bold text-slate-900">Where to Eat: Jambiani, Paje & Pingwe</h2>
+              <p className="text-sm text-slate-600 mt-1">
+                Includes an authentic <strong>Nigerian restaurant in nearby Pingwe</strong> plus local
+                spots with pepper steak, whole fried fish, plantain, and suya-style skewers. Many
+                Jambiani spots are <strong>cash-only (TZS)</strong>.
+              </p>
 
-              {/* Filter Pills */}
-              <div className="flex flex-wrap gap-2">
-                {['All', 'Naija & Spicy', 'Jambiani', 'Paje'].map((tab) => (
+              {/* Area & Taste Filter Pills */}
+              <div className="flex flex-wrap gap-2 mt-4">
+                {['All', 'Naija & Spicy', 'Jambiani', 'Paje'].map((area) => (
                   <button
-                    key={tab}
-                    onClick={() => setFoodFilter(tab)}
-                    className={`px-4 py-2 rounded-xl text-xs font-extrabold transition ${
-                      foodFilter === tab
-                        ? 'bg-teal-900 text-white shadow-sm'
-                        : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                    key={area}
+                    onClick={() => setAreaFilter(area)}
+                    className={`px-4 py-1.5 rounded-full text-xs font-bold transition ${
+                      areaFilter === area
+                        ? 'bg-teal-700 text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
-                    {tab}
+                    {area}
                   </button>
                 ))}
               </div>
@@ -658,39 +643,34 @@ export default function App() {
               {filteredRestaurants.map((spot, idx) => (
                 <div
                   key={idx}
-                  className={`rounded-3xl border p-5 shadow-sm flex flex-col justify-between space-y-4 transition hover:shadow-md ${
-                    spot.naijaPick
-                      ? 'bg-gradient-to-br from-white to-emerald-50/40 border-emerald-200'
-                      : 'bg-white border-stone-200/80'
-                  }`}
+                  className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4"
                 >
-                  <div className="space-y-2.5">
+                  <div className="space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-bold bg-teal-900/10 text-teal-950 px-3 py-1 rounded-full">
+                      <span className="text-xs font-bold bg-teal-50 text-teal-800 px-2.5 py-1 rounded-full">
                         {spot.area}
                       </span>
-                      {spot.naijaPick && (
-                        <span className="text-[11px] font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
-                          Naija Taste Match
-                        </span>
-                      )}
+                      <div className="flex items-center gap-1.5">
+                        {spot.naijaPick && (
+                          <span className="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
+                            Naija Taste Match
+                          </span>
+                        )}
+                        <span className="text-xs font-semibold text-slate-500">{spot.price}</span>
+                      </div>
                     </div>
-
-                    <div>
-                      <h3 className="text-lg font-extrabold text-stone-900">{spot.name}</h3>
-                      <p className="text-xs font-bold text-amber-800 mt-0.5">
-                        {spot.cuisine} • {spot.price} ({spot.payment})
-                      </p>
-                    </div>
-
-                    <p className="text-sm text-stone-600 leading-relaxed">{spot.highlight}</p>
+                    <h3 className="text-lg font-bold text-slate-900">{spot.name}</h3>
+                    <p className="text-xs font-semibold text-amber-800">
+                      {spot.cuisine} • {spot.payment}
+                    </p>
+                    <p className="text-sm text-slate-600 leading-relaxed">{spot.highlight}</p>
                   </div>
 
                   <a
                     href={spot.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 w-full bg-stone-900 hover:bg-teal-900 text-white font-bold text-xs py-3 rounded-xl transition"
+                    className="inline-flex items-center justify-center gap-1.5 w-full bg-slate-100 hover:bg-teal-50 text-teal-900 font-bold text-xs py-2.5 rounded-xl border border-slate-200 transition"
                   >
                     <span>Open in Google Maps</span>
                     <span aria-hidden="true">↗</span>
@@ -701,73 +681,70 @@ export default function App() {
           </section>
         )}
 
-        {/* TAB 3: TIDE & SWIM GUIDE */}
+        {/* TAB 3: DEDICATED TIDE & SWIM GUIDE */}
         {activeTab === 'tides' && (
-          <section className="bg-white/95 rounded-3xl border border-stone-200/80 p-6 sm:p-8 shadow-sm space-y-6">
-            <div>
-              <span className="bg-sky-100 text-sky-900 text-xs font-extrabold px-3 py-1 rounded-full">
-                Jambiani East Coast Guide
-              </span>
-              <h2 className="text-2xl font-extrabold text-stone-900 mt-2">
-                How Zanzibar’s Tides Work
-              </h2>
-              <p className="text-sm text-stone-600 mt-1.5 leading-relaxed">
-                In Jambiani, the ocean pulls back up to <strong>1–2 km</strong> at low tide and
-                returns every ~6 hours. Check the tide each morning at breakfast!
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="bg-gradient-to-br from-sky-50 to-cyan-50 border border-sky-200 rounded-2xl p-5 space-y-2">
-                <h3 className="font-extrabold text-sky-950 text-base">
-                  High Tide = Beach Swimming
-                </h3>
-                <ul className="text-sm text-sky-900 space-y-2 list-disc pl-4">
-                  <li>Best time to swim right outside Olacoco by Olamanga.</li>
-                  <li>Warm turquoise water reaches right up to the white sand.</li>
-                  <li>Ideal for kayaking and boat rides to The Rock Restaurant.</li>
-                </ul>
+          <section className="space-y-5">
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+              <div>
+                <span className="bg-sky-100 text-sky-900 text-xs font-bold px-3 py-1 rounded-full">
+                  Jambiani & East Coast Guide
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-2">
+                  Understanding Zanzibar’s Dramatic Tides
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  On Zanzibar’s east coast (Jambiani & Paje), the ocean recedes up to <strong>1–2 km</strong> at
+                  low tide and returns every ~6 hours. Planning around the tide makes every beach day better.
+                </p>
               </div>
 
-              <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5 space-y-2">
-                <h3 className="font-extrabold text-amber-950 text-base">
-                  Low Tide = Reef Walks & Caves
-                </h3>
-                <ul className="text-sm text-amber-900 space-y-2 list-disc pl-4">
-                  <li>Walk out to exposed white sandbars and seaweed farms.</li>
-                  <li>
-                    <strong>Wear water shoes</strong> to avoid sea urchins and sharp coral.
-                  </li>
-                  <li>
-                    Best window to swim in freshwater sinkholes like <strong>Kuza Cave</strong>!
-                  </li>
-                </ul>
-              </div>
-            </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-2">
+                  <h3 className="font-bold text-sky-950 text-base">High Tide = Swimming & Kayaking</h3>
+                  <ul className="text-sm text-sky-900 space-y-1.5 list-disc pl-4">
+                    <li>Best time to swim right in front of Olacoco by Olamanga.</li>
+                    <li>Turquoise water reaches right up to the white sand and beach bars.</li>
+                    <li>Ideal for paddleboarding, kayaking, and boat transfers to The Rock.</li>
+                  </ul>
+                </div>
 
-            <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5 space-y-3">
-              <h3 className="font-extrabold text-stone-900 text-xs uppercase tracking-wider">
-                Live Jambiani Tide Charts (EAT / UTC+3)
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="https://seatemperature.info"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-teal-900 hover:bg-teal-800 text-white font-bold text-sm px-4 py-3 rounded-xl transition"
-                >
-                  <span>Jambiani 10-Day Tide Forecast</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <a
-                  href="https://surf-forecast.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 font-bold text-sm px-4 py-3 rounded-xl transition"
-                >
-                  <span>Zanzibar Tide Chart</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+                <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
+                  <h3 className="font-bold text-amber-950 text-base">Low Tide = Sandbar & Reef Walks</h3>
+                  <ul className="text-sm text-amber-900 space-y-1.5 list-disc pl-4">
+                    <li>Walk out onto exposed white sandbars, tide pools, and seaweed farms.</li>
+                    <li><strong>Wear reef/water shoes</strong> to protect feet from sharp coral and sea urchins.</li>
+                    <li>Great time to visit freshwater sinkholes like <strong>Kuza Cave</strong> instead!</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                <h3 className="font-bold text-slate-900 text-sm uppercase tracking-wider">
+                  Check Live Jambiani Tide Times (EAT / UTC+3)
+                </h3>
+                <p className="text-sm text-slate-600">
+                  Tide times shift ~50 minutes later each day. Check a live forecast each morning at breakfast:
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  <a
+                    href="https://seatemperature.info"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition"
+                  >
+                    <span>Jambiani 10-Day Tide Forecast</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href="https://surf-forecast.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm px-4 py-2.5 rounded-xl transition"
+                  >
+                    <span>Zanzibar Tide Chart</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
               </div>
             </div>
           </section>
